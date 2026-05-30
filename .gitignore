@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/build/
+
+# Env — NEVER commit real values
+.env
+.env.rds
+*.env.local
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

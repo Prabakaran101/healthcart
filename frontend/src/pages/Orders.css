@@ -1,0 +1,28 @@
+.orders-page   { max-width:860px; margin:0 auto; padding:1.5rem; }
+.orders-cnt    { font-size:1rem; color:var(--text-3); font-weight:400; }
+.spinner-center { display:flex; align-items:center; justify-content:center; height:300px; }
+.spinner { width:36px; height:36px; border:3px solid var(--border); border-top-color:var(--green-dark); border-radius:50%; animation:spin .8s linear infinite; }
+.orders-empty  { text-align:center; padding:4rem 2rem; }
+.orders-empty h2 { font-size:1.3rem; font-weight:600; margin:.75rem 0 .5rem; }
+.orders-empty p  { color:var(--text-2); margin-bottom:1.5rem; }
+.empty-icon    { font-size:3rem; margin-bottom:.5rem; }
+.orders-list   { display:flex; flex-direction:column; gap:1rem; }
+
+.order-card    { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; }
+.order-hdr     { display:flex; justify-content:space-between; align-items:center; padding:1rem 1.25rem; background:var(--surface-2); border-bottom:1px solid var(--border); }
+.order-ref     { font-size:.9rem; font-weight:600; font-family:monospace; margin-bottom:2px; }
+.order-date    { font-size:.75rem; color:var(--text-3); }
+.order-status  { font-size:.72rem; font-weight:600; padding:4px 10px; border-radius:99px; text-transform:capitalize; }
+
+.order-items   { padding:.875rem 1.25rem; display:flex; flex-direction:column; gap:5px; }
+.order-item    { display:flex; align-items:center; gap:.5rem; font-size:.875rem; }
+.oi-name       { flex:1; color:var(--text-1); }
+.oi-qty        { color:var(--text-3); font-size:.8rem; min-width:26px; }
+.oi-price      { font-weight:500; white-space:nowrap; }
+
+.order-ftr     { display:flex; justify-content:space-between; align-items:center; padding:.75rem 1.25rem; border-top:1px solid var(--border); flex-wrap:wrap; gap:.5rem; }
+.order-addr    { font-size:.78rem; color:var(--text-2); flex:1; min-width:0; }
+.addr-label    { font-weight:500; color:var(--text-3); margin-right:5px; }
+.order-total-row { display:flex; align-items:center; gap:8px; }
+.pay-badge     { font-size:.7rem; font-weight:600; padding:2px 7px; background:var(--surface-2); border-radius:99px; color:var(--text-2); }
+.order-total   { font-size:1rem; font-weight:700; }

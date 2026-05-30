@@ -1,0 +1,52 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────
+# HealthCart — PRODUCTION (AWS RDS, no local db)
+# Usage: docker-compose -f docker-compose.rds.yml --env-file .env.rds up --build
+# ─────────────────────────────────────────────
+services:
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: healthcart_backend_prod
+    restart: unless-stopped
+    environment:
+      DB_HOST:      ${RDS_ENDPOINT}
+      DB_PORT:      ${RDS_PORT:-3306}
+      DB_NAME:      ${RDS_DB_NAME:-healthcartdb}
+      DB_USER:      ${RDS_USER}
+      DB_PASSWORD:  ${RDS_PASSWORD}
+      DB_SSL:       "true"
+      SECRET_KEY:   ${SECRET_KEY}
+      CORS_ORIGINS: ${FRONTEND_URL:-*}
+      DEBUG:        "false"
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: production
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-/api}
+    container_name: healthcart_frontend_prod
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:alpine
+    container_name: healthcart_nginx_prod
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - frontend
+      - backend
